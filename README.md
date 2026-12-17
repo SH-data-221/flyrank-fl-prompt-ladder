@@ -8,8 +8,8 @@ all run on 2026-12-17 with [`run_ladder.py`](run_ladder.py). Every full output i
 ([`measure/probe.py`](measure/probe.py)): one valid submit, a bad email, truncated JSON, a 20 KB body, a preflight from
 `https://evil.example`, a POST from that origin, and a burst of 8. For the versions that wrote tests, I ran their tests.
 
-> Honesty note: I ran this with an AI coding assistant (Claude Code) driving the script and the measurements. The
-> choice of task and layers, and the conclusions, are mine to defend. Every number below comes from a real run.
+> Method note: the runs and measurements were automated with AI-assisted tooling. The choice of task and layers,
+> and the conclusions, are mine. Every number below comes from a real run.
 
 ## Scoreboard
 
