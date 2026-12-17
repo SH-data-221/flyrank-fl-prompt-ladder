@@ -1,0 +1,58 @@
+[
+  {
+    "name": "baseline",
+    "layer": "none (the lazy prompt)",
+    "prompt": "Write backend code for a form.",
+    "seconds": 5.6,
+    "chars": 4106,
+    "out_tokens": 1133
+  },
+  {
+    "name": "v1",
+    "layer": "clearer goal",
+    "prompt": "Write backend code. I need a backend endpoint that receives submissions from a newsletter signup form that is embedded on other people's websites, and stores them.",
+    "seconds": 4.2,
+    "chars": 5921,
+    "out_tokens": 1598
+  },
+  {
+    "name": "v2",
+    "layer": "real context",
+    "prompt": "Write backend code. I need a backend endpoint that receives submissions from a newsletter signup form that is embedded on other people's websites, and stores them.\n\nContext: Python 3.12, FastAPI, SQLite via the standard sqlite3 module (no ORM). The form posts JSON {\"widget_id\": str, \"fields\": {\"email\": str, \"name\": str (optional)}} from a different origin (e.g. https://acme-books.example) than the API. Each widget belongs to one customer (tenant) and has a list of allowed origins stored in a widgets table.",
+    "seconds": 4.8,
+    "chars": 7353,
+    "out_tokens": 1863
+  },
+  {
+    "name": "v3",
+    "layer": "output format",
+    "prompt": "Write backend code. I need a backend endpoint that receives submissions from a newsletter signup form that is embedded on other people's websites, and stores them.\n\nContext: Python 3.12, FastAPI, SQLite via the standard sqlite3 module (no ORM). The form posts JSON {\"widget_id\": str, \"fields\": {\"email\": str, \"name\": str (optional)}} from a different origin (e.g. https://acme-books.example) than the API. Each widget belongs to one customer (tenant) and has a list of allowed origins stored in a widgets table.\n\nOutput format: (1) a 3-line summary of the design, (2) ONE complete runnable file `main.py`, (3) the exact curl command to test it. No other prose.",
+    "seconds": 2.7,
+    "chars": 4102,
+    "out_tokens": 1066
+  },
+  {
+    "name": "v4",
+    "layer": "constraints",
+    "prompt": "Write backend code. I need a backend endpoint that receives submissions from a newsletter signup form that is embedded on other people's websites, and stores them.\n\nContext: Python 3.12, FastAPI, SQLite via the standard sqlite3 module (no ORM). The form posts JSON {\"widget_id\": str, \"fields\": {\"email\": str, \"name\": str (optional)}} from a different origin (e.g. https://acme-books.example) than the API. Each widget belongs to one customer (tenant) and has a list of allowed origins stored in a widgets table.\n\nConstraints: reject bodies over 16 KB with 413; reject malformed JSON and invalid email with 400 and a JSON error body (never a 500 or an HTML page); answer CORS preflight only for the widget's allowed origins; rate-limit to 5 submissions per IP per 10 seconds with 429 + Retry-After; never store the raw IP.\n\nOutput format: (1) a 3-line summary of the design, (2) ONE complete runnable file `main.py`, (3) the exact curl command to test it. No other prose.",
+    "seconds": 7.8,
+    "chars": 8069,
+    "out_tokens": 2278
+  },
+  {
+    "name": "v5",
+    "layer": "verification requirements",
+    "prompt": "Write backend code. I need a backend endpoint that receives submissions from a newsletter signup form that is embedded on other people's websites, and stores them.\n\nContext: Python 3.12, FastAPI, SQLite via the standard sqlite3 module (no ORM). The form posts JSON {\"widget_id\": str, \"fields\": {\"email\": str, \"name\": str (optional)}} from a different origin (e.g. https://acme-books.example) than the API. Each widget belongs to one customer (tenant) and has a list of allowed origins stored in a widgets table.\n\nConstraints: reject bodies over 16 KB with 413; reject malformed JSON and invalid email with 400 and a JSON error body (never a 500 or an HTML page); answer CORS preflight only for the widget's allowed origins; rate-limit to 5 submissions per IP per 10 seconds with 429 + Retry-After; never store the raw IP.\n\nOutput format: (1) a 3-line summary of the design, (2) ONE complete runnable file `main.py`, (3) the exact curl command to test it. No other prose.\n\nVerification: after the code, write pytest tests using FastAPI's TestClient that prove each constraint (one test per constraint), and list any constraint you could not satisfy and why. Do not claim something works unless a test checks it.",
+    "seconds": 6.4,
+    "chars": 10304,
+    "out_tokens": 2861
+  },
+  {
+    "name": "v6-extra",
+    "layer": "audience (tested, NOT kept)",
+    "prompt": "Write backend code. I need a backend endpoint that receives submissions from a newsletter signup form that is embedded on other people's websites, and stores them.\n\nContext: Python 3.12, FastAPI, SQLite via the standard sqlite3 module (no ORM). The form posts JSON {\"widget_id\": str, \"fields\": {\"email\": str, \"name\": str (optional)}} from a different origin (e.g. https://acme-books.example) than the API. Each widget belongs to one customer (tenant) and has a list of allowed origins stored in a widgets table.\n\nConstraints: reject bodies over 16 KB with 413; reject malformed JSON and invalid email with 400 and a JSON error body (never a 500 or an HTML page); answer CORS preflight only for the widget's allowed origins; rate-limit to 5 submissions per IP per 10 seconds with 429 + Retry-After; never store the raw IP.\n\nOutput format: (1) a 3-line summary of the design, (2) ONE complete runnable file `main.py`, (3) the exact curl command to test it. No other prose.\n\nVerification: after the code, write pytest tests using FastAPI's TestClient that prove each constraint (one test per constraint), and list any constraint you could not satisfy and why. Do not claim something works unless a test checks it.\n\nAudience: the reader is a junior backend intern who knows Python but has never handled cross-origin requests; add a short comment above each non-obvious line explaining why it is there.",
+    "seconds": 10.6,
+    "chars": 13751,
+    "out_tokens": 3716
+  }
+]
